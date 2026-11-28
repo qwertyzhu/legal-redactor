@@ -5,6 +5,20 @@ description: "Local-first Chinese legal document redaction (脱敏/去标识/匿
 
 # 法律文书脱敏
 
+## 安装与检查
+
+在仓库根目录使用 Python 3.10 及以上版本安装：
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip setuptools
+python -m pip install -e '.[dev]'
+legal-redactor doctor
+```
+
+## 本地脱敏
+
 本地一次扫完。模型不要打开原文，不要通读文书，不要先写实体表。
 
 ```bash
@@ -28,6 +42,17 @@ legal-redactor redact INPUT.docx --mode ai -o OUTPUT.docx
 |---|---|---|
 | `ai` | 在线模型 / 可外传笔记 | 激进：姓名单位案号证件联系方式等 |
 | `production` | 法院 / 对方 | 保留当事人与案号；去掉证件/手机/邮箱/账号/信用代码/车牌/不动产权证等 |
+| `publish` | 公众号 / 对外改写 | 全体自然人张某，地址收到县区，金额模糊 |
+| `judgment-online` | 裁判文书上网 | 按法释〔2016〕19号保留指定信息，第八条人员须标注 `role: article8` |
+
+`ai`、`production` 用 `--mode`；另外两种用 `--profile`，不要同时传两个选项：
+
+```bash
+legal-redactor redact INPUT.docx --profile publish -o OUTPUT.docx
+legal-redactor verify OUTPUT.docx --profile publish --strict
+legal-redactor redact INPUT.docx --profile judgment-online -o OUTPUT.docx
+legal-redactor verify OUTPUT.docx --profile judgment-online --strict
+```
 
 **禁止**把 `ai` 产物当起诉材料。**禁止**把 ledger（原文→替身）贴进在线对话。
 

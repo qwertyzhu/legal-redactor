@@ -365,6 +365,14 @@ def test_agents_md_points_to_skill():
     assert "skills/legal-document-redactor/SKILL.md" in text
 
 
+def test_root_skill_points_to_bundled_skill():
+    root_skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    assert root_skill.startswith("---\nname: legal-redactor\ndescription: ")
+    assert "(skills/legal-document-redactor/SKILL.md)" in root_skill
+    for name in ("README.md", "README.en.md"):
+        assert "[SKILL.md](SKILL.md)" in (ROOT / name).read_text(encoding="utf-8")
+
+
 def test_claude_code_frontmatter():
     import re
 
