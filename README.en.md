@@ -25,7 +25,7 @@ Built for lawyers who need (1) a privacy-safe copy before pasting into online AI
 
 High-confidence names and organizations are caught by `--auto-confident`. Add `entities.json` only for what that pass misses.
 
-Skill text: [skills/legal-document-redactor/SKILL.md](skills/legal-document-redactor/SKILL.md). Share `https://github.com/qwertyzhu/legal-redactor/blob/main/skills/legal-document-redactor/SKILL.md`.
+Repository skill entry point: [SKILL.md](SKILL.md). Installable skill: [skills/legal-document-redactor/SKILL.md](skills/legal-document-redactor/SKILL.md). Share `https://github.com/qwertyzhu/legal-redactor/blob/main/skills/legal-document-redactor/SKILL.md` for the full instructions.
 
 ### Hide Party A, Party B, or both
 

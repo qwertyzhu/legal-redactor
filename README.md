@@ -27,7 +27,7 @@
 
 高置信姓名和单位用 `--auto-confident` 一次扫完。没接住的再补 `entities.json`。
 
-Skill 全文在 [skills/legal-document-redactor/SKILL.md](skills/legal-document-redactor/SKILL.md)。把这个文件的 GitHub 地址发给别人即可：`https://github.com/qwertyzhu/legal-redactor/blob/main/skills/legal-document-redactor/SKILL.md`
+仓库入口：[SKILL.md](SKILL.md)。可安装的 Skill 全文在 [skills/legal-document-redactor/SKILL.md](skills/legal-document-redactor/SKILL.md)。分享全文可用：`https://github.com/qwertyzhu/legal-redactor/blob/main/skills/legal-document-redactor/SKILL.md`
 
 ### 整方遮甲方 / 乙方
 
