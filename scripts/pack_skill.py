@@ -121,8 +121,10 @@ def write_bundle(skill_dir: Path, destination: Path, *, marketplace: bool) -> No
     """Ship the installable engine, profiles and browser UI from the same checkout."""
     root = skill_dir.parent.parent
     members = {path.relative_to(skill_dir).as_posix(): path for path in iter_skill_files(skill_dir)}
-    for name in ("pyproject.toml", "LICENSE", "NOTICE", "legal-redactor.html"):
+    for name in ("pyproject.toml", "legal-redactor.html"):
         members[name] = root / name
+    for name in ("LICENSE", "NOTICE"):
+        members[f"{name}.txt" if marketplace else name] = root / name
     engine = root / "src" / "legal_redactor"
     for path in sorted(engine.rglob("*.py")) + sorted((engine / "profiles").glob("*.yaml")):
         members[path.relative_to(root).as_posix()] = path

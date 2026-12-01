@@ -135,7 +135,7 @@ legal-redactor --help    # lists redact / scan / verify
 For SkillHub 1.0.10, run `python -m pip install .` in the extracted bundle. For CLI-only use, install the matching GitHub Release wheel:
 
 ```console
-python -m pip install https://github.com/qwertyzhu/legal-redactor/releases/download/v0.19.1/legal_redactor-0.19.1-py3-none-any.whl
+python -m pip install https://github.com/qwertyzhu/legal-redactor/releases/download/v0.19.2/legal_redactor-0.19.2-py3-none-any.whl
 ```
 
 **Upgrade rule**: update the skill bundle and the Python package together. CHANGELOG entries marked "skill only" need no wheel upgrade; entries marked "fix (package)" (e.g. v0.10.7 fixing label-adjacent email misses) **require** the new wheel. After installing, run the self-check:

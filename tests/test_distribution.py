@@ -85,8 +85,11 @@ def test_pack_skill_builds_reproducible_archive(tmp_path: Path) -> None:
         assert f'version: "{metadata["version"]}"' in entry
         assert f'displayName: "{metadata["displayName"]}"' in entry
         for name in ("pyproject.toml", "src/legal_redactor/cli.py", "src/legal_redactor/profiles/judgment-online.yaml",
-                     "LICENSE", "NOTICE", "legal-redactor.html"):
+                     "legal-redactor.html"):
             assert package.read(name) == (ROOT / name).read_bytes()
+        for name in ("LICENSE", "NOTICE"):
+            assert package.read(f"{name}.txt") == (ROOT / name).read_bytes()
+        assert all(Path(name).suffix for name in hub_members)
         assert "13900001111" in package.read("README.md").decode("utf-8")
     assert "SKILL.md" in hub_members
     assert "references/methodology.md" in hub_members

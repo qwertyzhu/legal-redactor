@@ -7,7 +7,7 @@ description: "Local-first Chinese legal document redaction (脱敏/去标识/匿
 
 ## 安装与检查
 
-SkillHub 1.0.10 对应 CLI 0.19.1。市场 ZIP 和 GitHub 的 `.skill` 均包含命令行程序、配置和网页版。解压后进入同时含 `SKILL.md` 和 `pyproject.toml` 的目录，使用 Python 3.10 或更高版本。建议先用 `python -m venv .venv` 创建虚拟环境，macOS / Linux 用 `source .venv/bin/activate` 激活，Windows PowerShell 用 `.\.venv\Scripts\Activate.ps1` 激活。
+SkillHub 1.0.10 对应 CLI 0.19.2。市场 ZIP 和 GitHub 的 `.skill` 均包含命令行程序、配置和网页版。解压后进入同时含 `SKILL.md` 和 `pyproject.toml` 的目录，使用 Python 3.10 或更高版本。建议先用 `python -m venv .venv` 创建虚拟环境，macOS / Linux 用 `source .venv/bin/activate` 激活，Windows PowerShell 用 `.\.venv\Scripts\Activate.ps1` 激活。
 
 ```bash
 python -m pip install .
@@ -16,7 +16,7 @@ legal-redactor doctor
 python scripts/self_test.py
 ```
 
-首次安装会下载 Python 依赖。只复制了 Agent 技能目录的用户，可安装[同版本 GitHub Release](https://github.com/qwertyzhu/legal-redactor/releases/tag/v0.19.1) 中的 `legal_redactor-0.19.1-py3-none-any.whl`。从源码开发时，在仓库根目录运行 `python -m pip install -e ".[dev]"`。虚构文书处理前后的字段对照见[随包示例](README.md)。
+首次安装会下载 Python 依赖。只复制了 Agent 技能目录的用户，可安装[同版本 GitHub Release](https://github.com/qwertyzhu/legal-redactor/releases/tag/v0.19.2) 中的 `legal_redactor-0.19.2-py3-none-any.whl`。从源码开发时，在仓库根目录运行 `python -m pip install -e ".[dev]"`。虚构文书处理前后的字段对照见[随包示例](README.md)。
 
 ## 本地脱敏
 

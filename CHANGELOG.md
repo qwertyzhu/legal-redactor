@@ -2,9 +2,13 @@
 
 ## Unreleased
 
+## 0.19.2 - 2026-12-01
+
+SkillHub `legal-document-redactor@1.0.10` 对应 [GitHub 标签 v0.19.2](https://github.com/qwertyzhu/legal-redactor/releases/tag/v0.19.2)。市场 ZIP 中的 Apache 许可证与版权声明分别使用 `LICENSE.txt` 和 `NOTICE.txt`，符合平台的文本文件命名要求，保留原文。ZIP 随附本版 CLI、网页版、实体规则和虚构文书自检。
+
 ## 0.19.1 - 2026-12-01
 
-对应 SkillHub `legal-document-redactor@1.0.10` 和 [GitHub 标签 v0.19.1](https://github.com/qwertyzhu/legal-redactor/releases/tag/v0.19.1)。
+[GitHub 标签 v0.19.1](https://github.com/qwertyzhu/legal-redactor/releases/tag/v0.19.1)。该版市场候选 ZIP 因无扩展名的版权声明被 SkillHub 拒收，发布包命名在 0.19.2 中修正。
 
 - SkillHub ZIP 和 Agent 的 `.skill` 随附同一提交的 Python 源码、配置、安装元数据和单文件网页版。解压后运行 `python -m pip install .`。增加虚构文书在 AI、出证两种去向下的字段对照。
 - 实体表 schema 补齐第八条人员、审判人员、账号、MAC、网址、提取码和公证书号等字段。发布测试核对示例模板、引擎结构类别、两种去向的严格校验和 `verify --entities`。
