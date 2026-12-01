@@ -79,7 +79,7 @@ python scripts/run_demo.py --clean
 #### 方式一：极简免安装纯 HTML 版（推荐）
 免安装 Python 的极简场景，有两种极致便捷的使用方式：
 1. **在线免安装直开**：直接访问 **[GitHub Pages 在线脱敏页面](https://qwertyzhu.github.io/legal-redactor/)**（纯前端本地内存运算，文档数据绝不离开浏览器）
-2. **离线单文件下载**：在 **[GitHub Releases 资产列表](https://github.com/qwertyzhu/legal-redactor/releases)** 直接下载 `legal-redactor.html` 存到电脑，双击即用，断网亦可运行
+2. **下载单文件**：双击 SkillHub 解压包里的 `legal-redactor.html`，也可以从 [GitHub Releases](https://github.com/qwertyzhu/legal-redactor/releases) 下载。首次处理 Word 或 PDF 时需要联网加载前端库。
 
 - **零后端依赖**：单个独立 HTML 文件，双击直接在浏览器打开，100% 本地内存执行，绝不向外上传文档（离线使用需浏览器已缓存前端库，无网环境推荐用 Python CLI / `legal-redactor web`）
 - **多格式本地真脱敏**：**PDF** 采用 `pdf.js` 2x Canvas 像素级重绘封装全新纯图 PDF（彻底物理销毁原底层文字流与元数据，并提供 `.md` 纯文本导出供喂给 AI）、**Word (.docx)** 基于 DOM 跨 run 解析重构及清理修订元数据
@@ -145,10 +145,10 @@ python -m pip install -e ".[dev]"
 legal-redactor --help    # 列出 redact / scan / verify
 ```
 
-只要 CLI，装**最新** GitHub Release 的 wheel（安装前先到 [Releases](https://github.com/qwertyzhu/legal-redactor/releases/latest) 核对版本号；当前是 v0.19.0）：
+SkillHub 1.0.10 用户可在解压目录运行 `python -m pip install .`。只要 CLI，也可安装对应 GitHub Release 的 wheel：
 
 ```console
-python -m pip install https://github.com/qwertyzhu/legal-redactor/releases/download/v0.19.0/legal_redactor-0.19.0-py3-none-any.whl
+python -m pip install https://github.com/qwertyzhu/legal-redactor/releases/download/v0.19.1/legal_redactor-0.19.1-py3-none-any.whl
 ```
 
 **升级规则**：Skill 包和 Python 包要**一起换**。CHANGELOG 标注「仅 Skill」的版本可以不升 wheel；标注「修复（包）」的版本（如 v0.10.7 修复中文标签紧贴邮箱的漏检）**必须换 wheel**，只换 Skill 文件无效。装完跑一遍自检确认就绪：

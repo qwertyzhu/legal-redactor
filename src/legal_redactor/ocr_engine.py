@@ -250,7 +250,7 @@ def ocr_pdf(
         tessdata = find_tessdata(tessdata_dir)
     elif engine_choice == "rapidocr":
         if not rapidocr_available():
-            raise RuntimeError("RapidOCR not installed. Run: pip install 'legal-redactor[ocr]'")
+            raise RuntimeError('RapidOCR not installed. From the extracted bundle, run: python -m pip install ".[ocr]"')
         use_rapid = True
     elif engine_choice == "auto":
         if rapidocr_available():

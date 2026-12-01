@@ -79,14 +79,19 @@ def main() -> None:
     s = Suite()
     cli = shutil.which("legal-redactor")
     if not cli:
-        s.check("legal-redactor 在 PATH", False, "未找到；先安装 Python 包或做软链")
+        s.check("legal-redactor 在 PATH", False, "请激活虚拟环境，在含 pyproject.toml 的解压目录运行 python -m pip install .")
         report(s, args.json)
         sys.exit(1)
     s.check("legal-redactor 在 PATH", True, cli)
 
     with tempfile.TemporaryDirectory(prefix="lr-selftest-") as td:
         w = Path(td)
-        src = make_fixture(w)
+        try:
+            src = make_fixture(w)
+        except ImportError as exc:
+            s.check("生成虚构 DOCX", False, f"缺少文档依赖（{exc}）。请在当前 Python 环境从解压目录运行 python -m pip install .")
+            report(s, args.json)
+            sys.exit(1)
 
         # T1: production 默认——证件/手机/邮箱去掉，当事人姓名与案号保留
         out = w / "t1.docx"
@@ -94,14 +99,16 @@ def main() -> None:
         text = docx_text(out) if out.exists() else ""
         ok = (r.returncode == 0 and "330106198503121234" not in text and "138 0000 2222" not in text
               and "zhang@example.com" not in text and "张测三" in text and "（2024）京0491民初1234号" in text)
-        s.check("T1 production 默认（去高敏、留当事人和案号）", ok)
+        strict = run([cli, "verify", str(out), "--mode", "production", "--strict"])
+        s.check("T1 production 默认（去高敏、留当事人和案号、严格校验）", ok and strict.returncode == 0)
 
         # T2: ai --auto-confident——高置信实体去掉
         out = w / "t2.docx"
         r = run([cli, "redact", str(src), "--mode", "ai", "--auto-confident", "-o", str(out)])
         text = docx_text(out) if out.exists() else ""
         ok = r.returncode == 0 and "北测文化传播有限公司" not in text and "（2024）京0491民初1234号" not in text
-        s.check("T2 ai --auto-confident（单位、案号去掉）", ok)
+        strict = run([cli, "verify", str(out), "--mode", "ai", "--strict"])
+        s.check("T2 ai --auto-confident（单位、案号去掉、严格校验）", ok and strict.returncode == 0)
 
         # T3: 指哪打哪——只去身份证号，其余结构性字段放行
         out = w / "t3.docx"
@@ -144,6 +151,22 @@ def main() -> None:
         ok1 = run([cli, "verify", str(w / "t5.docx"), "--mode", "ai"]).returncode == 0
         ok2 = run([cli, "verify", str(src), "--mode", "ai"]).returncode != 0
         s.check("T6 verify 退出码（脱敏品过 / 原文不过）", ok1 and ok2)
+
+        # 验证随包文档中的 article8 配置和 verify --entities 确实可用。
+        witness = w / "witness.txt"
+        witness.write_text("证人张测三陈述。", encoding="utf-8")
+        witness_entities = w / "witness.entities.json"
+        witness_entities.write_text(json.dumps({"entities": [
+            {"original": "张测三", "category": "person", "role": "article8"}]},
+            ensure_ascii=False), encoding="utf-8")
+        out = w / "witness.out.txt"
+        options = ["--profile", "judgment-online", "--entities", str(witness_entities)]
+        redact = run([cli, "redact", str(witness), *options, "-o", str(out)])
+        verify = run([cli, "verify", str(out), *options, "--strict"])
+        text = out.read_text(encoding="utf-8") if out.is_file() else ""
+        s.check("第八条证人隐名并按同一实体表严格校验",
+                redact.returncode == 0 and verify.returncode == 0 and text == "证人张某陈述。",
+                verify.stderr.strip() if verify.returncode else "")
 
         # T6b: 判决书正文句式——当事人全称、无引号简称、证人姓名、对公账号不得残留，
         # 判项原文不得被吞；verify --strict 必须通过

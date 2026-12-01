@@ -7,15 +7,16 @@ description: "Local-first Chinese legal document redaction (脱敏/去标识/匿
 
 ## 安装与检查
 
-在仓库根目录使用 Python 3.10 及以上版本安装：
+SkillHub 1.0.10 对应 CLI 0.19.1。市场 ZIP 和 GitHub 的 `.skill` 均包含命令行程序、配置和网页版。解压后进入同时含 `SKILL.md` 和 `pyproject.toml` 的目录，使用 Python 3.10 或更高版本。建议先用 `python -m venv .venv` 创建虚拟环境，macOS / Linux 用 `source .venv/bin/activate` 激活，Windows PowerShell 用 `.\.venv\Scripts\Activate.ps1` 激活。
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip setuptools
-python -m pip install -e '.[dev]'
+python -m pip install .
+legal-redactor --version
 legal-redactor doctor
+python scripts/self_test.py
 ```
+
+首次安装会下载 Python 依赖。只复制了 Agent 技能目录的用户，可安装[同版本 GitHub Release](https://github.com/qwertyzhu/legal-redactor/releases/tag/v0.19.1) 中的 `legal_redactor-0.19.1-py3-none-any.whl`。从源码开发时，在仓库根目录运行 `python -m pip install -e ".[dev]"`。虚构文书处理前后的字段对照见[随包示例](README.md)。
 
 ## 本地脱敏
 
@@ -45,7 +46,7 @@ legal-redactor redact INPUT.docx --mode ai -o OUTPUT.docx
 | `publish` | 公众号 / 对外改写 | 全体自然人张某，地址收到县区，金额模糊 |
 | `judgment-online` | 裁判文书上网 | 按法释〔2016〕19号保留指定信息，第八条人员须标注 `role: article8` |
 
-`ai`、`production` 用 `--mode`；另外两种用 `--profile`，不要同时传两个选项：
+`redact` 和 `verify` 都接受 `--mode ai` 和 `--mode production`，也接受对应的同名 `--profile`。另外三套配置使用 `--profile publish`、`--profile judgment-online`、`--profile minimal`。每条命令选一种写法，校验沿用脱敏时的配置。
 
 ```bash
 legal-redactor redact INPUT.docx --profile publish -o OUTPUT.docx
@@ -82,7 +83,7 @@ legal-redactor web
 - 主打 **PDF（自动识别矢量文字层 / 扫描件图片，支持视觉涂黑）** 与 **Word (.docx)**
 - 支持拖拽上传、即时预检、模式选择、下载脱敏文档、审计报告与账本
 - 内置**纯文本即时洗稿**与**AI 回答当事人反向还原**
-- 免安装 Python 场景可直接双击项目内 `docs/index.html` 打开纯前端离线版
+- 免安装 Python 时，可双击解压包根目录的 `legal-redactor.html`，或使用同版本 GitHub Release 的同名附件。文档在浏览器内处理。PDF 和 DOCX 功能首次使用时需联网加载前端库，全程断网时可使用已装好依赖的 CLI 或本地 `legal-redactor web`。
 
 - 扫描件 PDF 没有文字层（或属于整页扫描图叠加文字层的双层 PDF）时，不要对 PDF 直接跑 `redact`，`ai` 模式会直接拒绝；也不要把原 PDF 交给模型。`redact-scan` 只涂证件号和电话，姓名和公章仍在图上，不能代替。
 

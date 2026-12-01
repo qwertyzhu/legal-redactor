@@ -2,12 +2,16 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import json
 import re
 import sys
 import zipfile
 from pathlib import Path
 
 import pytest
+from jsonschema import Draft202012Validator
+
+from legal_redactor.patterns import STRUCTURAL_CATEGORIES
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,6 +79,15 @@ def test_pack_skill_builds_reproducible_archive(tmp_path: Path) -> None:
     assert f"{hub_digest}  {hub.name}" in checksums
     with zipfile.ZipFile(hub) as package:
         hub_members = package.namelist()
+        metadata = json.loads((ROOT / "skills/legal-document-redactor/skillhub.json").read_text(encoding="utf-8"))
+        entry = package.read("SKILL.md").decode("utf-8").split("\n---\n", 1)[0]
+        assert 'slug: "legal-document-redactor"' in entry
+        assert f'version: "{metadata["version"]}"' in entry
+        assert f'displayName: "{metadata["displayName"]}"' in entry
+        for name in ("pyproject.toml", "src/legal_redactor/cli.py", "src/legal_redactor/profiles/judgment-online.yaml",
+                     "LICENSE", "NOTICE", "legal-redactor.html"):
+            assert package.read(name) == (ROOT / name).read_bytes()
+        assert "13900001111" in package.read("README.md").decode("utf-8")
     assert "SKILL.md" in hub_members
     assert "references/methodology.md" in hub_members
     assert all(not member.startswith("legal-document-redactor/") for member in hub_members)
@@ -84,6 +97,19 @@ def test_pack_skill_builds_reproducible_archive(tmp_path: Path) -> None:
     assert f"## {_pyproject_version()}" in notes
     assert "*.ledger.json" in notes
     assert "本地" in notes
+
+
+def test_entity_templates_and_runtime_categories_match_schema() -> None:
+    skill = ROOT / "skills" / "legal-document-redactor"
+    schema = json.loads((skill / "schemas/entities.schema.json").read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema)
+    for path in sorted((skill / "references").glob("entities*.template.json")):
+        validator.validate(json.loads(path.read_text(encoding="utf-8")))
+    for category in STRUCTURAL_CATEGORIES | {"account"}:
+        validator.validate({"entities": [{"original": "虚构字段", "category": category}]})
+    for role in ("article8", "court_staff"):
+        validator.validate({"entities": [{"original": "张测三", "category": "person", "role": role}]})
 
 
 def test_pack_skill_rejects_version_mismatch(tmp_path: Path) -> None:

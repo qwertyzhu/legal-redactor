@@ -1,0 +1,7 @@
+{
+  "version": "1.0.10",
+  "displayName": "法律文书脱敏助手",
+  "summary": "在本机为中文法律文书脱敏。支持给在线 AI 去标识、诉讼材料去高敏号码、裁判文书隐名和按方遮挡。保留原格式，生成本地审计记录并检查残留，交付前人工复核。",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/qwertyzhu/legal-redactor"
+}

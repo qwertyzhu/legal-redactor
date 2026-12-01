@@ -26,6 +26,7 @@
               "organization",
               "address",
               "work_title",
+              "account",
               "amount",
               "other",
               "id_card",
@@ -34,6 +35,7 @@
               "email",
               "bank_account",
               "case_number",
+              "notary_number",
               "uscc",
               "passport",
               "hk_mo_permit",
@@ -41,6 +43,10 @@
               "property_cert",
               "wechat_qq",
               "ip",
+              "mac",
+              "url",
+              "url_secret",
+              "share_code",
               "birth_date"
             ]
           },
@@ -50,6 +56,8 @@
               "party",
               "third_party",
               "counsel",
+              "court_staff",
+              "article8",
               "other",
               "unknown",
               "structural"

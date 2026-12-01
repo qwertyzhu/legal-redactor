@@ -1,0 +1,115 @@
+{
+  "createdAt": 1796038496292,
+  "dimensions": {
+    "adaptability": {
+      "items": {
+        "boundary": {
+          "reason": "SKILL.md 明确声明适用中文法律文书脱敏并排除合同起草、法律检索等场景，按四种去向区分行为，逐条列出扫描件不可直接处理、视觉涂黑需人工翻页、输出后缀须一致、ledger 禁止外传等限制；references 还披露了无锚点姓名、APP 昵称等盲区。扣分点是部分模式命名在 SKILL.md 与 cheatsheet、standards 间不完全一致，且安装说明依赖未随包提供的 pyproject.toml 与外部包。",
+          "score": 4.8,
+          "userReason": "适用范围和不能做的事写得比较清楚，也会提醒人工复核和盲区风险，只是少数命令写法前后不完全一致，安装步骤对普通用户不够友好。"
+        },
+        "trigger": {
+          "reason": "frontmatter 的 description 用中英文关键词列出触发词并给出排除条件，agents/openai.yaml 配有默认调用提示，SKILL.md 与 cli-cheatsheet.md 给出按去向选择 ai、production 等模式的具体命令示例，命中路径合理。略缺的是对多轮对话、模糊需求等典型触发场景的示例不够丰富，且触发说明主要出现在头部描述中，正文没有单独的使用指引章节。",
+          "score": 4.8,
+          "userReason": "只要说清是脱敏还是交法院，工具基本都能被正确唤起，也给了现成命令；不足是缺少更丰富的口语化例子，面对含糊说法时判断余地较大。"
+        }
+      },
+      "reason": "该 Skill 的能力边界界定相当清晰：SKILL.md 明确限定为中文法律文书脱敏，声明不适用于合同起草、法律检索与引证查询；说明 ai、production、publish、judgment-online 四种去向的差异，并给出输入格式、输出后缀一致、扫描件需 OCR、每案一份实体表、ledger 不得外传等约束。references/redaction-standards.md 进一步列出结构性扫描 PASS 也覆盖不到的无锚点人名、APP 昵称、准标识符等盲区。触发方面，前置描述同时给出中英文关键词（redact、脱敏、匿名化、去标识等）与排除场景，agents/openai.yaml 提供了默认调用提示，SKILL.md 与 cli-cheatsheet.md 给出 ai、production 等模式的实际命令示例，触发路径清晰可命中。",
+      "userReason": "这个 Skill 清楚地说明了自己能脱敏哪些文书、不能做什么，也列出了容易漏掉的角落和合规红线；只要用户说出脱敏、去标识等常见说法就能命中，触发方式不模糊，整体可用性较好。"
+    },
+    "convention": {
+      "items": {
+        "antiPatternFaq": {
+          "reason": "反模式明确：禁止把 ai 产物当起诉材料、外传 ledger、用非 strict 退出码放行、用 redact-scan 代替 OCR 流程；基线另列盲区与替代路径。问题散落正文，没有独立 FAQ。",
+          "score": 4.8,
+          "userReason": "明确写了哪些做法会造成泄密或误交，以及该换哪条路；但缺少一页集中的常见问题解答。"
+        },
+        "docQuality": {
+          "reason": "主文档与速查表提供数十条可直接复制的命令，覆盖四种去向、目录批处理、OCR 扫描件、整方遮挡与账本加密，并给出 handoff 文案与退出码含义；模板与自检脚本带虚构样例，但缺少输入输出对照样例。",
+          "score": 4.8,
+          "userReason": "例子很多、命令能直接抄，结果长什么样也交代了；只是缺一份完整的处理前后对照样例。"
+        },
+        "progressive": {
+          "reason": "SKILL.md 只保留核心闭环：安装、单命令、模式选择、严格校验与交付清单；扫描件、整方遮挡、Ollama 等细节下沉到 references/ 专题文档，盲区与规范来源集中存放，层次清晰。",
+          "score": 5,
+          "userReason": "常用步骤摆在最前面，复杂场景要时才展开，找资料不费劲；只是后半段细节仍偏多。"
+        },
+        "structure": {
+          "reason": "目录分区合理：主文档、参考资料、脚本各自独立，命名统一，主文档章节顺序为安装—脱敏—模式—校验—交付—底线。不足是无 README 与打包配置，安装依赖未随包项目；另有参数约定与角色枚举前后不一致。",
+          "score": 4.5,
+          "userReason": "文件分门别类、名字整齐，找东西很快；但少了首页说明和安装包，部分参数说法前后打架。"
+        }
+      },
+      "reason": "该 Skill 规范性优秀。SKILL.md 按安装、单命令、选模式、校验交付分章，复杂场景下沉到 references/ 专题文档，速查表给出可复制命令、handoff 与退出码样例、交付清单；规范基线列出盲区，禁止把 ai 产物当起诉材料、外传 ledger。不足：无 README 与打包文件，schema 角色枚举缺 article8，参考文档混用 --profile 与 --mode。",
+      "userReason": "整体质量很高：先教常用做法，特殊情况分开讲，命令和检查清单可直接照做。缺点是没有独立常见问题清单，个别参数说法前后不一致，照抄可能出错。"
+    },
+    "effectiveness": {
+      "items": {
+        "accuracy": {
+          "reason": "SKILL.md 的模式矩阵、handoff 契约与 verify 退出码自洽，方法论与法释〔2016〕19号落法对齐；但 entities.schema.json 的 role 枚举缺 article8、category 缺 mac/url，与模板和速查冲突，参考文档中 --profile production/ai 与 --mode 写法互相矛盾。",
+          "score": 4.5,
+          "userReason": "大部分说明准确可用，但少数配置项互相打架，照抄前要先确认一遍。"
+        },
+        "completeness": {
+          "reason": "覆盖 ai/production/publish/judgment-online/minimal 五种去向、目录批处理、扫描件 OCR 与整方遮挡、本机 Ollama 识别、实体模板与交付清单，盲区也明确列出；缺口是压缩包未含打包配置与 docs/index.html 离线前端，SKILL.md 承诺的 Web 能力无法自证。",
+          "score": 4.5,
+          "userReason": "流程、模板和风险提示都很齐全，覆盖面广；唯一遗憾的是宣称的网页版功能在包里看不到实物。"
+        },
+        "creativity": {
+          "reason": "把法释〔2016〕19号拆成 profile 与 article8 角色、把 ledger 定位为禁止外传的复原密钥、提出反推三问、视 OCR uncovered 页为未处理、整方遮挡用 regions 覆盖整枚公章，均超出直白问答范畴；handoff 契约与目录级统一替身也属有价值的增量设计。",
+          "score": 4.8,
+          "userReason": "不只给流程，还把容易出事的地方提前想到了，细节设计明显比同类周全。"
+        },
+        "usability": {
+          "reason": "一条命令加 handoff 契约让流程顺畅，CLI 速查、模板与自检脚本可直接用；但 SKILL.md 的 pip install -e '.[dev]' 在缺 pyproject.toml 的压缩包中会失败，redact_cli.py 的 src 路径只在原仓库布局成立，自检脚本依赖 PATH 中的 legal-redactor 与 python-docx，缺失即抛错。",
+          "score": 4.3,
+          "userReason": "照着一步步做很顺，命令和提示都现成；不过换台机器安装时容易卡住，得自己补环境。"
+        }
+      },
+      "reason": "SKILL.md 用 handoff 契约、模式矩阵与 verify 退出码把脱敏变成可执行流程，参考文档补齐扫描件 OCR、整方遮挡与法释〔2016〕19号落法，自检脚本用虚构数据回归。扣分：实体 schema 的 role 缺 article8；安装命令与启动脚本的 src 路径假设在缺打包文件时不可复现；--profile 与 --mode 写法不一致。准确完整、有领域增量，开箱需补环境。",
+      "userReason": "整体做得扎实，步骤清楚、风险提醒到位，照着走不容易出错；只是安装和少数配置细节还得自己再核对一遍，不能完全照抄就用。"
+    },
+    "reliability": {
+      "items": {
+        "errorHandling": {
+          "reason": "redact_cli.py 捕获导入失败并给出安装提示与退出码 3；ollama_entities.py 对连不上 Ollama、无文字层 PDF、不支持格式给出中文指引，失败分块存 partial；verify 有 0/1/2 退出码约定。不足：HTTP 错误提示不准确，缺 python-docx 时自检直接抛栈。",
+          "score": 4.3,
+          "userReason": "多数出错情况会停下来告诉你下一步怎么做，比较放心；个别情况提示说得不准，甚至会直接弹出一长串错误信息。"
+        },
+        "func": {
+          "reason": "声明的四类模式、docx/pdf/txt/md 输入、OCR、verify、restore、ledger 等功能较全，配有实体模板、schema 与自检脚本；但除 Ollama 两脚本外实现均依赖外部包，压缩包缺打包配置与网页前端，schema 的 role 枚举漏了 article8。",
+          "score": 4,
+          "userReason": "该有的脱敏方式、文件格式和校验步骤都写清楚了，能照着做；但工具本体要另外安装，网页版等扩展功能不在这份压缩包里。"
+        },
+        "stability": {
+          "reason": "ollama_entities.py 有超时、坏 JSON 重试、分块失败转 partial 的降级；self_test.py 用 8 组虚构用例回归并校验退出码。但核心 CLI 不在包内，redact_cli.py 的 parents[3] 路径仅适配原仓库布局，单独分发需先装依赖。",
+          "score": 4.3,
+          "userReason": "重复操作结果比较一致，出错会自动重试或提示换路径；不过换台机器或换个安装位置，就得先补装配套工具。"
+        }
+      },
+      "reason": "核心脱敏引擎依赖外部 legal-redactor 包，压缩包内缺 pyproject.toml 与 src/，SKILL.md 的 pip install -e '.[dev]' 在本包内无法执行，redact_cli.py 的 parents[3] 路径假设仅适配原仓库布局。ollama_entities.py 具备超时、坏 JSON 重试与分块失败降级，self_test.py 用 8 组虚构用例回归并校验退出码；错误提示较明确，但 self_test 缺 python-docx 时会直接抛异常栈。整体可靠但自包含性不足。",
+      "userReason": "整体比较稳：重复做同一步骤不容易出错，出错时会给出明确提醒，还能一键自检。缺点是首次使用要另外安装配套工具，缺依赖时的提示不够友好。"
+    },
+    "trust": {
+      "items": {
+        "domestic": {
+          "reason": "全篇中文交互，依据法释〔2016〕19号、个保法等国内规范，纯本地运行、不依赖国外 API，适配 docx/pdf 等中文文书；但可选的 Ollama 模型拉取与 PyPI 安装未给国内镜像指引，国内网络下偶有速度限制。",
+          "score": 4.8,
+          "userReason": "中文说明易上手，贴合国内法律文书习惯，全程本地处理不外传；仅下载本地模型时国内网络稍慢。"
+        },
+        "scan": {
+          "reason": "双实验室交叉验证，无P0/P1级安全风险",
+          "score": 5,
+          "userReason": "双实验室交叉验证，无P0/P1级安全风险"
+        }
+      },
+      "reason": "双实验室交叉验证，无P0/P1级安全风险, 全篇中文交互，依据法释〔2016〕19号、个保法等国内规范，纯本地运行、不依赖国外 API，适配 docx/pdf 等中文文书；但可选的 Ollama 模型拉取与 PyPI 安装未给国内镜像指引，国内网络下偶有速度限制。",
+      "userReason": "双实验室交叉验证，无P0/P1级安全风险, 中文说明易上手，贴合国内法律文书习惯，全程本地处理不外传；仅下载本地模型时国内网络稍慢。"
+    }
+  },
+  "skillId": 177005,
+  "summary": "该 Skill 结构清晰、文档体系完整，主文件以“选模式—执行—校验—交付”的流程组织，辅以模式对照表、交付清单与不可妥协条款，可操作性强；对脱敏边界、账本保管、扫描件人工复核等风险点均有明确约束，并配有虚构数据自测脚本与多份参考模板，整体质量较高。主要不足是 Skill 包仅含薄封装脚本，实际命令行工具与安装配置不在包内，安装说明中仓库级安装命令在独立目录不可直接执行，薄封装脚本的路径回溯也依赖特定仓库结构；数据模型存在不一致，角色枚举缺少 article8、类别枚举缺少部分结构化类型，参考文档中模式与配置项用法也有混用；此外模型推荐名称偏前瞻，自测脚本缺依赖缺失时的降级处理。建议补齐依赖声明与安装兜底、统一模式与实体模型定义、修正枚举并强化文档交叉引用的一致性校验。",
+  "updatedAt": 1796038513728,
+  "userSummary": "整体质量较好，属于面向真实业务场景打磨过的成熟版本：使用步骤清晰，风险提示到位，既能按不同用途灵活处理，也强调交付前复核，避免了信息外泄和误删等常见问题。主要不足是开箱即用程度不够，安装依赖外部环境，部分规则说明前后不完全一致，可能给使用者带来困惑。建议补全安装与依赖说明，并统一各类设置和字段定义。",
+  "versionId": 561723
+}

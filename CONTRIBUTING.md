@@ -28,7 +28,7 @@ python scripts/pack_skill.py --output-dir dist
 
 ## 发布
 
-1. 三个版本号一起升，并在 CHANGELOG 增加对应章节。
+1. 同步三个 CLI 版本号，在 `skills/legal-document-redactor/skillhub.json` 填写市场版本。在 CHANGELOG 写明市场版本及对应的 GitHub 标签，同时更新安装说明中的版本。
 2. 推送到 `main`，再打标签：
 
 ```console
@@ -36,8 +36,9 @@ git tag -a v0.8.0 -m "legal-redactor v0.8.0"
 git push origin v0.8.0
 ```
 
-3. Release 工作流会打包 `legal-document-redactor.skill`、写 `SHA256SUMS.txt`、构建 wheel/sdist，并发布 GitHub Release。
+3. Release 工作流会从最终 SkillHub ZIP 独立安装、运行虚构文书自检，再发布同一提交的 ZIP、`.skill`、wheel、sdist、网页版和校验和。
 4. 不要改写已发布的标签。
+5. 取本次 Release 的 `legal-document-redactor-skillhub.zip` 上传至原 SkillHub 条目。变更日志写明 CLI 版本、提交号及本次改动。公开评测更新后运行 `python scripts/archive_skillhub_report.py 1.0.10`（替换为本次市场版本），将核对过版本 ID 的报告提交到 `docs/trace/`。
 
 ### PyPI（可选）
 

@@ -92,7 +92,7 @@ def iter_skill_files(skill_dir: Path) -> list[Path]:
             f"{skill_dir.name}/SKILL.md name {name!r} does not match the directory"
         )
 
-    files = [skill_md]
+    files = [skill_md, skill_dir / "README.md"]
     for directory_name in RUNTIME_DIRECTORIES:
         runtime_dir = skill_dir / directory_name
         if not runtime_dir.is_dir():
@@ -117,40 +117,33 @@ def discover_skills(skills_dir: Path) -> list[Path]:
     return found
 
 
-def archive_name(path: Path, skill_dir: Path) -> str:
-    relative = path.relative_to(skill_dir.parent).as_posix()
-    if relative.startswith("/") or ".." in relative.split("/"):
-        raise PackError(f"refusing unsafe archive member: {relative}")
-    return relative
+def write_bundle(skill_dir: Path, destination: Path, *, marketplace: bool) -> None:
+    """Ship the installable engine, profiles and browser UI from the same checkout."""
+    root = skill_dir.parent.parent
+    members = {path.relative_to(skill_dir).as_posix(): path for path in iter_skill_files(skill_dir)}
+    for name in ("pyproject.toml", "LICENSE", "NOTICE", "legal-redactor.html"):
+        members[name] = root / name
+    engine = root / "src" / "legal_redactor"
+    for path in sorted(engine.rglob("*.py")) + sorted((engine / "profiles").glob("*.yaml")):
+        members[path.relative_to(root).as_posix()] = path
 
-
-def flat_archive_name(path: Path, skill_dir: Path) -> str:
-    """Skillhub wants SKILL.md at the zip root, not inside a wrapper folder."""
-    relative = path.relative_to(skill_dir).as_posix()
-    if not relative or relative.startswith("/") or ".." in relative.split("/"):
-        raise PackError(f"refusing unsafe archive member: {relative}")
-    return relative
-
-
-def _write_members(destination: Path, files: list[Path], names: list[str]) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(destination, "w") as archive:
-        for path, name in zip(files, names):
-            info = zipfile.ZipInfo(name, date_time=ZIP_TIMESTAMP)
+        for name, path in sorted(members.items()):
+            if not path.resolve().is_relative_to(root.resolve()):
+                raise PackError(f"file outside the project: {name}")
+            data = path.read_bytes()
+            if marketplace and name == "SKILL.md":
+                metadata = json.loads((skill_dir / "skillhub.json").read_text(encoding="utf-8"))
+                fields = {"slug": skill_dir.name, **metadata}
+                header = "\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in fields.items())
+                data = data.decode("utf-8").replace("\n---", f"\n{header}\n---", 1).encode("utf-8")
+            member_name = name if marketplace else f"{skill_dir.name}/{name}"
+            info = zipfile.ZipInfo(member_name, date_time=ZIP_TIMESTAMP)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.create_system = 3
             info.external_attr = UNIX_FILE_ATTR
-            archive.writestr(info, path.read_bytes())
-
-
-def write_zip(skill_dir: Path, destination: Path) -> None:
-    files = iter_skill_files(skill_dir)
-    _write_members(destination, files, [archive_name(path, skill_dir) for path in files])
-
-
-def write_skillhub_zip(skill_dir: Path, destination: Path) -> None:
-    files = iter_skill_files(skill_dir)
-    _write_members(destination, files, [flat_archive_name(path, skill_dir) for path in files])
+            archive.writestr(info, data)
 
 
 def write_sha256sums(output_dir: Path, filenames: Iterable[str]) -> Path:
@@ -225,10 +218,10 @@ def pack_skills(root: Path, output_dir: Path, expect_version: str | None = None)
     packed: list[Path] = []
     for skill_dir in discover_skills(root / "skills"):
         archive = output_dir / f"{skill_dir.name}.skill"
-        write_zip(skill_dir, archive)
+        write_bundle(skill_dir, archive, marketplace=False)
         archives.append(archive)
         hub = output_dir / f"{skill_dir.name}-skillhub.zip"
-        write_skillhub_zip(skill_dir, hub)
+        write_bundle(skill_dir, hub, marketplace=True)
         packed.extend((archive, hub))
 
     write_sha256sums(output_dir, [path.name for path in packed])

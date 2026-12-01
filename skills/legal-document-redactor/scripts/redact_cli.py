@@ -1,29 +1,27 @@
 #!/usr/bin/env python3
-"""Thin wrapper so the skill works from a git clone, with a clear install hint."""
+"""Run the CLI from a release bundle, source checkout or installed wheel."""
 
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
-INSTALL_HINT = (
-    "legal-redactor Python package is not installed.\n"
-    "Install one of:\n"
-    "  python -m pip install legal-redactor\n"
-    "  python -m pip install -e /path/to/legal-redactor   # from a git clone\n"
-    "Then re-run, or call `legal-redactor --version` to confirm."
-)
-
-
 def _bootstrap() -> int:
-    root = Path(__file__).resolve().parents[3]
-    src = root / "src"
+    skill = Path(__file__).resolve().parent.parent
+    src = skill / "src"
+    if not src.is_dir() and skill.parent.name == "skills":
+        src = skill.parent.parent / "src"
     if (src / "legal_redactor").is_dir():
         sys.path.insert(0, str(src))
     try:
         from legal_redactor.cli import main
     except ImportError as exc:
-        print(f"ERROR: {exc}\n\n{INSTALL_HINT}", file=sys.stderr)
+        print(
+            f"CLI 加载失败：{exc}\n"
+            "请在解压包或仓库中含 pyproject.toml 的目录运行 python -m pip install .\n"
+            "只复制了技能目录时，按 SKILL.md 安装同版 wheel。",
+            file=sys.stderr,
+        )
         return 3
     return int(main() or 0)
 

@@ -1,4 +1,4 @@
-"""Optional Chinese NER for un-anchored person names (``pip install legal-redactor[ner]``).
+"""Optional Chinese NER for un-anchored person names (``pip install ".[ner]"`` from the bundle).
 
 Results are *suspects only*: never auto-replaced. If no backend is installed,
 ``detect_ner_suspects`` returns ``[]`` and ``ner_available()`` is False.
@@ -106,7 +106,7 @@ def ner_available() -> bool:
 def ner_status() -> str:
     if _load() is not None:
         return "available"
-    return f"unavailable ({_ERROR or 'disabled'}) — pip install 'legal-redactor[ner]'"
+    return f'unavailable ({_ERROR or "disabled"}) — 在解压包或仓库根目录运行 python -m pip install ".[ner]"'
 
 
 def detect_ner_suspects(

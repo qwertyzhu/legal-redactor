@@ -77,7 +77,7 @@ python scripts/run_demo.py --clean
 #### Option 1: Standalone Pure HTML (Recommended, Zero Backend)
 Zero-install, client-side redaction available via two ways:
 1. **Online Web App**: Visit **[GitHub Pages Live App](https://qwertyzhu.github.io/legal-redactor/)** (100% in-browser memory execution; document contents never leave your machine).
-2. **Offline Download**: Download `legal-redactor.html` directly from **[GitHub Releases Assets](https://github.com/qwertyzhu/legal-redactor/releases)** and double-click to open offline.
+2. **Single-file download**. Open `legal-redactor.html` from the extracted SkillHub ZIP or download it from [GitHub Releases](https://github.com/qwertyzhu/legal-redactor/releases). Word and PDF support initially loads browser libraries over the network.
 
 - **Zero-Backend**: No server, no Python, 100% in-browser memory execution.
 - **Client-side PDF & Word Redaction**: Redacts PDF (via pdf.js 2x Canvas rasterization into a fresh image-only PDF with zero residual text stream, plus `.md` text export for LLMs) and DOCX (via DOM cross-run reconstruction & revision/metadata cleanup) without any backend.
@@ -132,10 +132,10 @@ python -m pip install -e ".[dev]"
 legal-redactor --help    # lists redact / scan / verify
 ```
 
-CLI-only from the **latest** GitHub Release wheel (v0.19.0 shown; check [Releases](https://github.com/qwertyzhu/legal-redactor/releases/latest) first):
+For SkillHub 1.0.10, run `python -m pip install .` in the extracted bundle. For CLI-only use, install the matching GitHub Release wheel:
 
 ```console
-python -m pip install https://github.com/qwertyzhu/legal-redactor/releases/download/v0.19.0/legal_redactor-0.19.0-py3-none-any.whl
+python -m pip install https://github.com/qwertyzhu/legal-redactor/releases/download/v0.19.1/legal_redactor-0.19.1-py3-none-any.whl
 ```
 
 **Upgrade rule**: update the skill bundle and the Python package together. CHANGELOG entries marked "skill only" need no wheel upgrade; entries marked "fix (package)" (e.g. v0.10.7 fixing label-adjacent email misses) **require** the new wheel. After installing, run the self-check:

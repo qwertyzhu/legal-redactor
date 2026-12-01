@@ -708,7 +708,7 @@ def _cmd_seal_draft(args: argparse.Namespace) -> int:
 
     src = Path(args.input)
     if not seal_detection_available():
-        print("seal-draft 需要 OpenCV：pip install 'legal-redactor[vision]'", file=sys.stderr)
+        print('seal-draft 需要 OpenCV。请在解压包或仓库根目录运行 python -m pip install ".[vision]"', file=sys.stderr)
         return 3
     if src.suffix.lower() == ".pdf":
         payload = seal_draft_for_pdf(src, dpi=args.dpi)

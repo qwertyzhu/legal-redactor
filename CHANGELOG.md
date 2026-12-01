@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.19.1 - 2026-12-01
+
+对应 SkillHub `legal-document-redactor@1.0.10` 和 [GitHub 标签 v0.19.1](https://github.com/qwertyzhu/legal-redactor/releases/tag/v0.19.1)。
+
+- SkillHub ZIP 和 Agent 的 `.skill` 随附同一提交的 Python 源码、配置、安装元数据和单文件网页版。解压后运行 `python -m pip install .`。增加虚构文书在 AI、出证两种去向下的字段对照。
+- 实体表 schema 补齐第八条人员、审判人员、账号、MAC、网址、提取码和公证书号等字段。发布测试核对示例模板、引擎结构类别、两种去向的严格校验和 `verify --entities`。
+- 本次发行同时包含 0.19.0 之后已合并的 PDF 表单与折行姓名处理、隐藏字段的脱敏和还原、加密账本一致性及 Word 文档处理修复。
+
 - 修复同一进程并发脱敏 DOCX 时，跨修订边界警告可能出现在其他文档的问题。
 - 修复 `ai` 和 `publish` 漏掉「乙方：姓名」「乙方签字：姓名」等自然人合同方字段的问题；严格校验会提示此类残留。出证与裁判文书上网配置仍保留当事人。
 - 修复文字层 PDF 还原时，原值比占位符长而导致邮箱、银行账号被清空的问题。

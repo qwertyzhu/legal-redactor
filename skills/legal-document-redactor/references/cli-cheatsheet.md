@@ -26,13 +26,13 @@ legal-redactor redact-scan scan.pdf --mode production -o scan.redacted.pdf   # �
 legal-redactor redact draft.docx --mode ai --revisions keep-and-redact -o out.docx   # accept(默认)|reject|keep-and-redact
 legal-redactor redact contract.pdf --mode ai --ocr-images on -o out.pdf   # 内嵌图片 OCR，需 Tesseract
 legal-redactor seal-draft scan.pdf -o seals.json    # 公章区域草稿，需 [vision]，只出草稿
-legal-redactor redact judgment.docx --mode ai --redact-court-staff -o out.docx   # 法院人员姓名默认保留，此开关改为替换
+legal-redactor redact judgment.docx --mode production --redact-court-staff -o out.docx   # 出证时显式去掉审判人员姓名；ai 默认已去掉
 legal-redactor doctor                               # Tesseract / OpenCV / NER 可用性
 python3 scripts/self_test.py
 ```
 
-`--keep-categories` / `--extra-categories`：`id_card,mobile,landline,email,bank_account,uscc,case_number,passport,hk_mo_permit,plate,property_cert,wechat_qq,ip,mac,url,url_secret,share_code,birth_date`。`url` 默认不替换，整段去掉才加 `--extra-categories url`。
+`--keep-categories` / `--extra-categories`：`id_card,mobile,landline,email,bank_account,uscc,case_number,notary_number,passport,hk_mo_permit,plate,property_cert,wechat_qq,ip,mac,url,url_secret,share_code,birth_date`。`url` 默认不替换，整段去掉才加 `--extra-categories url`。
 
 批量：有 `entities.json` 的目录会统一替身，没有则各文件单独处理。目录 `verify` 只校验脱敏稿，不要把 `.redactor/` 混进去。
 
-可选 NER：`pip install 'legal-redactor[ner]'`（LTP）。结果只进 `*.suspects.json`（reason=ner），需人工确认后写进 entities 才会替换。
+要安装可选的 LTP 实体识别，在含 `pyproject.toml` 的目录运行 `python -m pip install ".[ner]"`。结果进入 `*.suspects.json`（reason=ner），人工确认后写进 entities 才会替换。
